@@ -1,0 +1,8 @@
+# Author: DWSH
+# Observed DICC versions. Constraints only; use the preserved environment.
+numpy==2.4.6
+Pillow==11.3.0
+PyYAML==6.0.3
+scipy==1.17.1
+torch==2.6.0+cu124
+ultralytics==8.4.117

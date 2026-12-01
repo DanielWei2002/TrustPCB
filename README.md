@@ -40,7 +40,7 @@ The completed pre-reorganization state is preserved by the Git tag
 
 - `src/` contains the reproducible Python implementation.
 - `tests/` contains automated verification, including CPU-safe synthetic tests.
-- Historical notebooks are archived in Git; complete reconstructed Python stages live under `src/trustpcb/rq1/`. See the [conversion and recovery guide](docs/rq1/notebook_extraction.md).
+- [Editable notebooks](notebooks/) use the reconstructed RQ1 modules. The preservation tag holds the original executed notebooks. See the [cell mapping](docs/rq1/notebook_extraction.md).
 - `configs/` and `data/splits/` contain scientific configuration and frozen membership manifests. Machine-specific runtime configuration belongs in ignored `configs/local/`.
 - `outputs/rq1/`, `outputs/rq2/` and `outputs/rq3/` contain experiment reporting; original early evidence remains in `outputs/tables/`.
 - `results/rq1/` contains curated portable RQ1 evidence.
@@ -83,23 +83,8 @@ purpose. See [research naming](docs/research_naming.md) and the
 Historical protocol and migration documents retain their original context;
 their preparation-time statements are not claims that all artifacts exist locally today.
 
-## Execution environment
+## Development and reproduction
 
-Research execution uses Python 3.11, PyTorch, CUDA and Ultralytics YOLO on DICC.
-Computationally intensive training, inference, evaluation and benchmarking belong
-on DICC. Local work is limited to implementation, inspection and CPU-safe tests
-with synthetic or deliberately tiny inputs. The reconstructed audit, split search and preliminary training also belong on DICC.
+Follow the [contributor instructions](AGENTS.md) for laptop development and DICC execution. The [reproduction guide](docs/reproduction.md) maps inputs, environment records, workflow order and evidence locations. Supplementary work is at the feasibility and approval stage.
 
-RQ1 and RQ2 package migrations are complete under `src/trustpcb/rq1/` and
-`src/trustpcb/rq2/`. RQ3 package migration is complete: `selective_review`,
-`computational_efficiency`, and `final_evaluation` are canonical under
-`trustpcb.rq3`. Legacy flat RQ2 and RQ3 paths remain compatibility shims.
-The three research-artifact batches passed their final verification; the notebook
-conversion is a subsequent, separately verified change.
-Module commands use `PYTHONPATH=src`. Dataset roots are configured using
-[the local-path example](configs/paths.example.yaml).
-
-Documentation is consolidated into the three research journals linked above.
-The [source inventory](docs/documentation_inventory.json) maps every retired README
-to its journal; [archive verification](docs/documentation_consolidation.md) explains
-historical hashes and current reporting validation. Only this root README remains.
+The three research journals above consolidate the original documentation. The [archive guide](docs/documentation_consolidation.md) explains how to verify historical sources and reporting manifests.

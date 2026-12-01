@@ -48,3 +48,27 @@ project_structure.txt
 
 # Raw RQ1 training artifacts
 runs/rq1/
+
+# Public instructions supersede older laptop-local excludes
+!/AGENTS.md
+
+# Private artifacts and environment material
+TrustPCB_Backups/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.bundle
+*.pem
+*.key
+id_rsa
+id_ed25519
+.env.*
+.venv/
+.pytest_cache/
+# New execution and reporting products require deliberate public review.
+# Existing tracked evidence remains visible to Git.
+/runs/
+/outputs/
+/results/
