@@ -27,3 +27,5 @@ The [project index](../README.md) links the protocol and commands for each indiv
 The three editable editions follow their tagged counterparts in order. They replace embedded implementations with calls to the mapped Python workflows, remove saved outputs and machine metadata, and use relative configuration. Each records its source Git blob. The preservation tag retains original cells, outputs and metadata. In the audit notebook, complete the generated manual_decisions_required.csv and supply the reviewed copy for the review stage.
 
 For supplementary work, first record the proposed question, required saved inputs, baseline check and DICC resource needs. Assign a distinct output location and seed configuration after approval. Existing directories already separate code, evidence, protocols and presentation.
+
+For new reports, use the [shared presentation utilities](presentation.md).
