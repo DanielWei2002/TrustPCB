@@ -36,11 +36,13 @@ RQ1, RQ2 and RQ3 experimental work is complete:
 The completed pre-reorganization state is preserved by the Git tag
 `pre-reorganization-rq1-rq2-rq3-complete`.
 
+The subsequent development-only feasibility investigations are complete. Confidence sum and composite sum achieved the same mean error capture. Reducing transformations accelerated serial execution, while the learned scoring candidates fell short of their referral criteria. See the [supplementary phase index](docs/supplementary/README.md) for outcomes, implementation commits and limitations.
+
 ## Repository structure
 
 - `src/` contains the reproducible Python implementation.
 - `tests/` contains automated verification, including CPU-safe synthetic tests.
-- [Editable notebooks](notebooks/) use the reconstructed RQ1 modules. The preservation tag holds the original executed notebooks. See the [cell mapping](docs/rq1/notebook_extraction.md).
+- [Editable notebooks](notebooks/) 01–03 use the reconstructed RQ1 modules; 04–09 accompany the supplementary studies. The preservation tag holds the original executed RQ1 notebooks. See the [cell mapping](docs/rq1/notebook_extraction.md).
 - `configs/` and `data/splits/` contain scientific configuration and frozen membership manifests. Machine-specific runtime configuration belongs in ignored `configs/local/`.
 - `outputs/rq1/`, `outputs/rq2/` and `outputs/rq3/` contain experiment reporting; original early evidence remains in `outputs/tables/`.
 - `results/rq1/` contains curated portable RQ1 evidence.
@@ -85,6 +87,6 @@ their preparation-time statements are not claims that all artifacts exist locall
 
 ## Development and reproduction
 
-Follow the [contributor instructions](AGENTS.md) for laptop development and DICC execution. The [reproduction guide](docs/reproduction.md) maps inputs, environment records, workflow order and evidence locations. Supplementary work is at the feasibility and approval stage.
+Follow the [contributor instructions](AGENTS.md) for laptop development and DICC execution. The [reproduction guide](docs/reproduction.md) maps inputs, environment records, workflow order and evidence locations. The next phase is a reassessment guided by the approved Master's research proposal. Design selection remains open.
 
 The three research journals above consolidate the original documentation. The [archive guide](docs/documentation_consolidation.md) explains how to verify historical sources and reporting manifests.

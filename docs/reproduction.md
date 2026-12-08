@@ -22,10 +22,14 @@ On DICC, use a separate reproduction checkout with its own fresh output director
 
 The [project index](../README.md) links the protocol and commands for each individual stage. Preserve checkpoint identities and follow each provenance field's hashing convention. Use exact bytes for recorded output digests and LF canonicalization only for fields explicitly defined that way.
 
-## Notebook editions and future work
+## Original notebook editions
 
 The three editable editions follow their tagged counterparts in order. They replace embedded implementations with calls to the mapped Python workflows, remove saved outputs and machine metadata, and use relative configuration. Each records its source Git blob. The preservation tag retains original cells, outputs and metadata. In the audit notebook, complete the generated manual_decisions_required.csv and supply the reviewed copy for the review stage.
 
-For supplementary work, first record the proposed question, required saved inputs, baseline check and DICC resource needs. Assign a distinct output location and seed configuration after approval. Existing directories already separate code, evidence, protocols and presentation.
+## Supplementary feasibility reproduction
+
+Use the commit for each study in the [supplementary phase index](supplementary/README.md) and the privately preserved DICC environment. Verify development inputs and reference-output hashes before execution. Start with A1/A2, then B1. C2 offline and D consume these reference results. C1 supplies the frozen crop roster for C2 runtime, which also requires the C2 shortlist. Preserve the original crop order and distinguish profiling passes from paired timings.
+
+Keep original outputs read-only. For an authorised replay of modules with fixed destinations, use a separate checkout with the verified prerequisite evidence and a fresh target directory. C2 runtime and D allocate fresh private attempt directories. Keep all failed and partial attempts. The next research phase begins with proposal-led reassessment.
 
 For new reports, use the [shared presentation utilities](presentation.md).

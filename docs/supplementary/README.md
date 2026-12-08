@@ -1,0 +1,31 @@
+# Supplementary feasibility studies
+
+Author: DWSH
+
+These studies followed the completed RQ1–RQ3 experiments. Referral screening used the frozen development population of 821 crops and 7,131 retained predictions, five similarity-aware folds and matched 5%, 10% and 20% crop budgets. Mean capture below weights folds and budgets equally. Runtime measurements use the separate frozen C1 subset of 100 development crops.
+
+| Investigation | Notebook in `notebooks/` | Module and verification test stem | Execution and implementation commit |
+|---|---|---|---|
+| A1/A2 aggregation and workload | 04_baseline_replay_a1_a2.ipynb | a1_a2 | `5e88e3d0beff8ae745f7d063b0b284c5c7ce6ec8` |
+| B1 budget-aware fusion | 05_b1_budget_aware_fusion.ipynb | b1 | `a579a9ec2246ccafe84b603e0cd055f5c0017406` |
+| C1 transformed-view batching | 06_c1_batched_inference.ipynb | c1 | `99f37db979c9dc289354219cf2e69a075e4e5c1c` |
+| C2 offline reduction | 07_c2_fixed_transformation_reduction.ipynb | c2 | `57d1182aa9af42d6d47ad71d836a239efb58b7d7` |
+| C2 serial runtime | 08_c2_runtime_validation.ipynb | c2_runtime | `48fe4dd1735c0dd1d5b84a9891b7a610728826d3` |
+| D learned crop scoring | 09_d_learned_crop_scoring.ipynb | d | `706b33ead090388e966b511f9c9b10d18043600d` |
+
+For each stem, the module is `src/trustpcb/supplementary/<stem>.py` and the synthetic verification suite is `tests/test_<stem>.py`.
+
+## Findings from the verified result archive
+
+- **A1/A2.** All 4,972 baseline replay checks passed. Confidence sum and historical composite sum both captured 43.15% of errors on average. Direct count ranking captured 42.75%. Reviewed prediction count estimates workload; human inspection time was unmeasured.
+- **B1.** Optimised sum tied the inner-selected confidence comparator at 43.15% mean capture. Optimised mean captured 27.53%. Neither reached the one-percentage-point improvement criterion.
+- **C1.** The archive records a completed serial configuration averaging 92.35 seconds per 100 crops. Matching took 75.90 seconds in the separate instrumented pass. The private supplementary progress document preserves the detailed findings for batch sizes 4 and 11, both of which failed detection alignment under the approved tolerances. The separate raw batching diagnostic transcript has not been recovered. Neither batch size has a completed benchmark comparison.
+- **C2 offline.** All 12 reduced configurations stayed within the one-percentage-point preservation margin against their corresponding full-view aggregation. None exceeded the strongest confidence comparator. One and three views advanced to serial timing.
+- **C2 runtime.** Mean times per 100 crops were 0.87, 9.57, 26.55 and 94.24 seconds for zero, one, three and eleven additional views. Against the fresh paired eleven-view reference, one and three views achieved 9.85× and 3.55× speedup. Both still cost more than confidence alone. These measurements apply to the recorded GPU session and crop roster.
+- **D.** Learned confidence-only Ridge (D1) captured 43.13% of errors on average. Adding both stability features (D4) yielded 43.14%. Both fell short of the required capture gain against the confidence controls. The target counts errors among retained predictions and excludes undetected defects.
+
+## Private prerequisites and interpretation
+
+For A1/A2, B1, C2 offline and D, preserve the full development roster, grouped fold assignments, prediction and correctness records, calibration provenance, per-view matches, stability scores and historical fusion evidence. A1/A2 also needs the original RQ3 development referral references. B1 consumes A1/A2 results; C2 offline and D verify controls against both. For C1 and C2 runtime, additionally preserve development images, the detector checkpoint, historical fitted Beta calibrator, inference settings and the C1 subset and provenance. Keep C2 runtime repetitions within their original allocation. See the [reproduction guide](../reproduction.md).
+
+These are development feasibility results. Reuse of the development folds limits generalisation claims. The next phase will reassess the findings against the approved Master's research proposal before selecting a design.

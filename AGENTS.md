@@ -10,6 +10,8 @@ Develop and debug on the laptop. Put reusable logic in src/trustpcb/common or th
 
 ## Research decisions
 
+The supplementary A1/A2, B1, C1, C2 and D investigations are complete. Preserve their execution provenance, negative findings and interrupted attempts alongside the original evidence. Consult the [phase index](docs/supplementary/README.md) before proposal-led reassessment. New designs and experiments require separate approval.
+
 Evaluate feasibility on saved evidence first. Obtain DWSH approval for the method, data population, compute and output destination before supplementary work. Keep development selection separate from held-out evaluation. Record the source commit, environment, checkpoint and inputs, seeds, split identities, correctness definition and configuration. Give new runs fresh destinations. Preserve failed or unexpected findings and never fabricate results.
 
 ## Public repository
