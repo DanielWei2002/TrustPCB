@@ -29,3 +29,11 @@ For each stem, the module is `src/trustpcb/supplementary/<stem>.py` and the synt
 For A1/A2, B1, C2 offline and D, preserve the full development roster, grouped fold assignments, prediction and correctness records, calibration provenance, per-view matches, stability scores and historical fusion evidence. A1/A2 also needs the original RQ3 development referral references. B1 consumes A1/A2 results; C2 offline and D verify controls against both. For C1 and C2 runtime, additionally preserve development images, the detector checkpoint, historical fitted Beta calibrator, inference settings and the C1 subset and provenance. Keep C2 runtime repetitions within their original allocation. See the [reproduction guide](../reproduction.md).
 
 These are development feasibility results. Reuse of the development folds limits generalisation claims. The next phase will reassess the findings against the approved Master's research proposal before selecting a design.
+
+## E1 historical evidence verification and export
+
+Author: DWSH
+
+E1 is a separate verification stage pending DICC execution. [Notebook 10](../../notebooks/10_e1_historical_evidence_verification.ipynb) documents the CPU entry point for [the exporter](../../src/trustpcb/supplementary/e1.py) and its [synthetic verification tests](../../tests/test_e1.py). It checks both frozen fold files, the original development prediction stream, annotation hashes and matching at IoU 0.50 and 0.75. It replays A1/A2 count and maximum calibrated-risk referral and C2 zero-view AUROC using the saved fold-specific Beta fits. The development-wide calibrated confidence column is unsuitable for cross-fitted comparisons.
+
+Each private attempt uses a fresh directory under `outputs/supplementary/e1/`. Only a passing verification produces `e1_results.zip`. Keep the archive, annotations and diagnostic records private. A failed verification requires evidence review before another attempt.
