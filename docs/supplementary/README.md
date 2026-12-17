@@ -34,6 +34,14 @@ These are development feasibility results. Reuse of the development folds limits
 
 Author: DWSH
 
-E1 is a separate verification stage pending DICC execution. [Notebook 10](../../notebooks/10_e1_historical_evidence_verification.ipynb) documents the CPU entry point for [the exporter](../../src/trustpcb/supplementary/e1.py) and its [synthetic verification tests](../../tests/test_e1.py). It checks both frozen fold files, the original development prediction stream, annotation hashes and matching at IoU 0.50 and 0.75. It replays A1/A2 count and maximum calibrated-risk referral and C2 zero-view AUROC using the saved fold-specific Beta fits. The development-wide calibrated confidence column is unsuitable for cross-fitted comparisons.
+E1 passed DICC verification at `e3b92c0d8c63347efe61f237e1a6cb8161efc869`. [Notebook 10](../../notebooks/10_e1_historical_evidence_verification.ipynb) documents the CPU entry point for [the exporter](../../src/trustpcb/supplementary/e1.py) and its [synthetic verification tests](../../tests/test_e1.py). It checks both frozen fold files, the original development prediction stream, annotation hashes and matching at IoU 0.50 and 0.75. It replays A1/A2 count and maximum calibrated-risk referral and C2 zero-view AUROC using the saved fold-specific Beta fits. The development-wide calibrated confidence column is unsuitable for cross-fitted comparisons.
 
 Each private attempt uses a fresh directory under `outputs/supplementary/e1/`. Only a passing verification produces `e1_results.zip`. Keep the archive, annotations and diagnostic records private. A failed verification requires evidence review before another attempt.
+
+## E2 operating-threshold sensitivity and oracle ceiling
+
+Production DICC execution is pending. [Notebook 11](../../notebooks/11_e2_threshold_sensitivity.ipynb) describes the [CPU analysis](../../src/trustpcb/supplementary/e2.py) and its private inputs. [Synthetic verification tests](../../tests/test_e2.py) cover the historical replay gate, threshold filtering, referral arithmetic and export isolation.
+
+E2 requires an explicit verified E1 run. It checks the 0.01 A1/A2 baselines and C2 zero-view AUROC before evaluating 0.10, 0.25, 0.40 and 0.50 with the same fold-specific Beta fits. The primary ceiling compares oracle and confidence-sum capture across 15 equally weighted fold-budget cells. Pooled ranking is supplementary. The oracle constrains reviewed crops alone. Prediction workload is simulated and missed objects are counted separately from retained errors.
+
+Keep each attempt under `outputs/supplementary/e2/` private. Review `verification.json` and `methodology.md` alongside the tables and figures. Only a completed, passing attempt produces `e2_results.zip`.
