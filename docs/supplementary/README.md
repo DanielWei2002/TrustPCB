@@ -40,8 +40,14 @@ Each private attempt uses a fresh directory under `outputs/supplementary/e1/`. O
 
 ## E2 operating-threshold sensitivity and oracle ceiling
 
-Production DICC execution is pending. [Notebook 11](../../notebooks/11_e2_threshold_sensitivity.ipynb) describes the [CPU analysis](../../src/trustpcb/supplementary/e2.py) and its private inputs. [Synthetic verification tests](../../tests/test_e2.py) cover the historical replay gate, threshold filtering, referral arithmetic and export isolation.
+E2 passed DICC verification at `49fd2a329cb54c338f5dd5098c5297e036b342b2`. [Notebook 11](../../notebooks/11_e2_threshold_sensitivity.ipynb) describes the [CPU analysis](../../src/trustpcb/supplementary/e2.py) and its private inputs. [Synthetic verification tests](../../tests/test_e2.py) cover the historical replay gate, threshold filtering, referral arithmetic and export isolation.
 
 E2 requires an explicit verified E1 run. It checks the 0.01 A1/A2 baselines and C2 zero-view AUROC before evaluating 0.10, 0.25, 0.40 and 0.50 with the same fold-specific Beta fits. The primary ceiling compares oracle and confidence-sum capture across 15 equally weighted fold-budget cells. Pooled ranking is supplementary. The oracle constrains reviewed crops alone. Prediction workload is simulated and missed objects are counted separately from retained errors.
 
 Keep each attempt under `outputs/supplementary/e2/` private. Review `verification.json` and `methodology.md` alongside the tables and figures. Only a completed, passing attempt produces `e2_results.zip`.
+
+## E3 retained-error reliability under operating-threshold variation
+
+Production DICC execution is pending. Read the [exploratory protocol](e3_protocol.md) and [Notebook 12](../../notebooks/12_e3_retained_error_reliability.ipynb). The [CPU implementation](../../src/trustpcb/supplementary/e3.py) requires explicit private E1, E2 and D attempts. It verifies historical D and E2 references before comparing frozen transfer with threshold-specific refitting. [Synthetic verification tests](../../tests/test_e3.py) include exact workload-constrained ceilings and paired component resampling.
+
+At 0.25 confidence and 20% crop review, compare refitted D4 with refitted D1 and separately with confidence sum. Keep each attempt and its `e3_results.zip` under `outputs/supplementary/e3/` private. Execution success and scientific decisions are separate.
