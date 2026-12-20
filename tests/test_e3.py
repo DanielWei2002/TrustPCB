@@ -45,6 +45,24 @@ def evidence(pop, folds, historical):
     return pop, folds, groups, frozen, beta, refs
 
 
+class PlottingTests(unittest.TestCase):
+    def test_uncertainty_endpoints_by_comparator(self):
+        rows = [dict(comparator="refit_D1", gain_pp=.78, lower_pp=-1.26, upper_pp=1.62),
+                dict(comparator="confidence_sum", gain_pp=.26, lower_pp=-1.38, upper_pp=1.42)]
+        summary = [dict(threshold=t, budget=e3.BUDGET, method=m, capture_mean=.5, reviewed_predictions_mean=10)
+                   for t in e3.THRESHOLDS for m in (e3.CANDIDATE, *e3.COMPARATORS, "transfer_D4")]
+        with patch.object(e3.plots, "export_report") as export:
+            e3.figures(Path("synthetic"), dict(method_budget=summary, bootstrap_summary=rows))
+        fig, = [call.args[1] for call in export.call_args_list if call.args[0].name == "uncertainty"]
+        with tempfile.TemporaryDirectory() as tmp:
+            fig.savefig(Path(tmp)/"uncertainty.png")
+        ax = fig.axes[0]
+        self.assertEqual(list(ax.lines[-1].get_xdata()), ["Refitted D1", "Confidence sum"])
+        np.testing.assert_array_equal(ax.lines[-1].get_ydata(), [.78, .26])
+        segments = [s for collection in ax.collections for s in collection.get_segments()]
+        np.testing.assert_array_equal(segments, [[[0, -1.26], [0, 1.62]], [[1, -1.38], [1, 1.42]]])
+
+
 class ReliabilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

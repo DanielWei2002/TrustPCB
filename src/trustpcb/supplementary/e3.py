@@ -454,7 +454,8 @@ def figures(folder, tables):
     fig, ax = plots.figure("Comparator", "Refitted D4 gain (pp)", title="Threshold 0.25 at 20% crop review")
     ax.axhline(0, color="#444444", linestyle=":")
     plots.plot_series(ax, [labels[r["comparator"]] for r in rows], [r["gain_pp"] for r in rows],
-                      styles[CANDIDATE], kind="points", bounds=[(r["lower_pp"], r["upper_pp"]) for r in rows],
+                      styles[CANDIDATE], kind="points",
+                      bounds=([r["lower_pp"] for r in rows], [r["upper_pp"] for r in rows]),
                       interval_label="conditional 95% CI")
     ax.legend()
     plots.export_report(folder/"uncertainty", fig, rows, precision=dict(gain_pp=3, lower_pp=3, upper_pp=3))
