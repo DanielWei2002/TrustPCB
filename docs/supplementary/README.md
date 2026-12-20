@@ -48,6 +48,12 @@ Keep each attempt under `outputs/supplementary/e2/` private. Review `verificatio
 
 ## E3 retained-error reliability under operating-threshold variation
 
-Production DICC execution is pending. Read the [exploratory protocol](e3_protocol.md) and [Notebook 12](../../notebooks/12_e3_retained_error_reliability.ipynb). The [CPU implementation](../../src/trustpcb/supplementary/e3.py) requires explicit private E1, E2 and D attempts. It verifies historical D and E2 references before comparing frozen transfer with threshold-specific refitting. [Synthetic verification tests](../../tests/test_e3.py) include exact workload-constrained ceilings and paired component resampling.
+E3 completed DICC execution at `8db8af4116aee3878df2a097a3ed6f31eeb5ce8e`. Read the [exploratory protocol](e3_protocol.md) and [Notebook 12](../../notebooks/12_e3_retained_error_reliability.ipynb). The [CPU implementation](../../src/trustpcb/supplementary/e3.py) requires explicit private E1, E2 and D attempts. It verifies historical D and E2 references before comparing frozen transfer with threshold-specific refitting. [Synthetic verification tests](../../tests/test_e3.py) include exact workload-constrained ceilings and paired component resampling.
 
 At 0.25 confidence and 20% crop review, compare refitted D4 with refitted D1 and separately with confidence sum. Keep each attempt and its `e3_results.zip` under `outputs/supplementary/e3/` private. Execution success and scientific decisions are separate.
+
+## E4 threshold-induced missed-defect referral and candidate prioritisation
+
+Production DICC execution is pending. The [protocol](e4_protocol.md) and [Notebook 13](../../notebooks/13_e4_missed_defect_reliability.ipynb) describe the [CPU implementation](../../src/trustpcb/supplementary/e4.py) and its [synthetic tests](../../tests/test_e4.py). Supply explicit verified E1, E2 and E3 attempts. E3 scientific decisions do not determine checkpoint eligibility.
+
+E4A compares crop selection across all development crops. E4B compares candidate rankings within the same crops. The primary comparison uses a 0.40 threshold, 20% crop review and three presentations per selected crop at most. Only historically correct discarded predictions count towards capture. Keep the private attempt directory and `e4_results.zip` under `outputs/supplementary/e4/`. The simulation cannot establish human correction.
