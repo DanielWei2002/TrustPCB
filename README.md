@@ -12,6 +12,42 @@ The project investigates a model-agnostic reliability framework for lightweight 
 - composite prediction-risk scoring
 - selective human-review referral
 
+## Interactive demonstration
+
+Compare two ways of prioritising discarded PCB detections using saved E4B development predictions. The screenshot shows a different third candidate for the same crop.
+
+![Separate views of the same PCB crop with candidate 1646 ranked third by calibrated confidence and 1647 by weighted TrustPCB](demo/Screenshots/demo_preview.png)
+
+Image credit: Shengping Lv (2024), [DsPCBSD+](https://doi.org/10.6084/m9.figshare.24970329.v1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preview displays the crop at an enlarged scale with TrustPCB detection outlines, labels and a selection highlight.
+
+### Open locally
+
+GitHub shows a static preview and the [HTML source](demo/TrustPCB_Review_Demo/TrustPCB_Review.html). Open the downloaded HTML locally for the interactive comparison. No Python, installation, server or GPU is required.
+
+1. Clone this repository or choose **Code > Download ZIP** on GitHub and extract it.
+2. Download [DsPCBSD+.zip from Figshare](https://ndownloader.figshare.com/files/44069552) and extract it separately.
+3. Copy the original `.jpg` files from `Data_YOLO/images/train/` directly into `demo/Assets/images/`. Keep filenames and leading zeros intact. Copy just the files from this one directory. No validation images, COCO copies, labels, renaming or repartitioning are needed. The repository excludes the JPEGs.
+4. Open `demo/TrustPCB_Review_Demo/TrustPCB_Review.html` in Chrome or Edge. Under **Prediction CSV**, select the supplied [prediction_stability_scores.csv](demo/Assets/prediction_stability_scores.csv) once per session. Expect 7,131 records.
+
+```text
+demo/
++-- TrustPCB_Review_Demo/TrustPCB_Review.html
++-- Assets/
+|   +-- images/                    (local JPEGs directly here)
+|   +-- prediction_stability_scores.csv
++-- Screenshots/demo_preview.png
+```
+
+Use the crop dropdown, **Next crop** or **Find a changed top three**. Start in **Separate Views** or switch to **Combined View**. Select a candidate row to highlight its box and inspect the score calculation.
+
+If an image is missing, check that the displayed filename exists under `../Assets/images/` relative to the HTML, without an extra `train/` folder. If boxes are missing or the row count differs, reselect the supplied development CSV. Restore a fresh copy if a spreadsheet application has changed it.
+
+### Reading the results
+
+This retrospective E4B replay considers candidates with `0.01 <= raw confidence < 0.40`. Both methods use the same 161 of 821 development crops, selected by summed calibrated correctness with a 20% budget rounded down within each fold. Each method presents up to three candidates per selected crop. Higher scores indicate greater estimated correctness. Weighted TrustPCB combines 0.89 x calibrated correctness, 0.01 x class consistency and 0.10 x localisation stability.
+
+Across 482 presentations per method, calibrated confidence recorded 95 historical matches and weighted TrustPCB recorded 94. These counts describe historical matches only. They establish neither unique defects recovered nor human corrections, time savings or operational superiority. The replay runs no live YOLO inference. The original RQ3 procedure instead referred whole crops based on the risk of **retained** predictions.
+
 ## Dataset
 
 This project uses the **DsPCBSD+ PCB surface-defect dataset** introduced by Lv et al. (2024).

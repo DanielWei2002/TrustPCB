@@ -72,3 +72,7 @@ id_ed25519
 /runs/
 /outputs/
 /results/
+
+# Keep local demonstration images private.
+/demo/Assets/images/*
+!/demo/Assets/images/.gitkeep
